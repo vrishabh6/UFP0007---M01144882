@@ -49,6 +49,7 @@ def add_equipment():
     print("Equipment added successfully.")
 
 
+# Show all registered equipment
 def view_equipment():
     print("\nLab equipment list")
 
@@ -62,6 +63,19 @@ def view_equipment():
 
     print("------------------------------")
     print("Total equipment:", len(equipment_list))
+
+
+# Find equipment by its ID
+def search_equipment():
+    search_id = input("Enter equipment ID: ").strip()
+
+    for item in equipment_list:
+        if item.get_equipment_id() == search_id:
+            print("\nEquipment found:")
+            item.display_details()
+            return
+
+    print("Equipment not found.")
 
 
 def show_menu():
@@ -85,16 +99,21 @@ def main():
 
         if choice == "1":
             add_equipment()
+            input("\nPress Enter to return to the menu...")
 
         elif choice == "2":
             view_equipment()
+            input("\nPress Enter to return to the menu...")
+
+        elif choice == "3":
+            search_equipment()
             input("\nPress Enter to return to the menu...")
 
         elif choice == "8":
             print("Thank you for using the system.")
             break
 
-        elif choice in ["3", "4", "5", "6", "7"]:
+        elif choice in ["4", "5", "6", "7"]:
             print("This option is not ready yet.")
 
         else:
