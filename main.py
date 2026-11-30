@@ -1,5 +1,6 @@
 
 from equipment import Laptop, ArduinoKit
+
 equipment_list = []
 
 
@@ -21,7 +22,6 @@ def add_equipment():
         print("ID and name cannot be empty.")
         return
 
-    # Check if the ID already exists
     for item in equipment_list:
         if item.get_equipment_id() == equipment_id:
             print("This equipment ID already exists.")
@@ -49,6 +49,21 @@ def add_equipment():
     print("Equipment added successfully.")
 
 
+def view_equipment():
+    print("\nLab equipment list")
+
+    if len(equipment_list) == 0:
+        print("No equipment has been added yet.")
+        return
+
+    for item in equipment_list:
+        print("------------------------------")
+        item.display_details()
+
+    print("------------------------------")
+    print("Total equipment:", len(equipment_list))
+
+
 def show_menu():
     print("\n==============================")
     print("  LAB EQUIPMENT LOAN SYSTEM")
@@ -71,11 +86,15 @@ def main():
         if choice == "1":
             add_equipment()
 
+        elif choice == "2":
+            view_equipment()
+            input("\nPress Enter to return to the menu...")
+
         elif choice == "8":
             print("Thank you for using the system.")
             break
 
-        elif choice in ["2", "3", "4", "5", "6", "7"]:
+        elif choice in ["3", "4", "5", "6", "7"]:
             print("This option is not ready yet.")
 
         else:
