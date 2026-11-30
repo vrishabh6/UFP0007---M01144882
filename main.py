@@ -1,4 +1,54 @@
 
+from equipment import Laptop, ArduinoKit
+equipment_list = []
+
+
+def add_equipment():
+    print("\nAdd new equipment")
+    print("1. Laptop")
+    print("2. Arduino Kit")
+
+    equipment_type = input("Choose equipment type: ")
+
+    if equipment_type not in ["1", "2"]:
+        print("Invalid equipment type.")
+        return
+
+    equipment_id = input("Enter equipment ID: ").strip()
+    name = input("Enter equipment name: ").strip()
+
+    if equipment_id == "" or name == "":
+        print("ID and name cannot be empty.")
+        return
+
+    # Check if the ID already exists
+    for item in equipment_list:
+        if item.get_equipment_id() == equipment_id:
+            print("This equipment ID already exists.")
+            return
+
+    if equipment_type == "1":
+        brand = input("Enter laptop brand: ").strip()
+
+        if brand == "":
+            print("Brand cannot be empty.")
+            return
+
+        item = Laptop(equipment_id, name, brand)
+
+    else:
+        board = input("Enter Arduino board type: ").strip()
+
+        if board == "":
+            print("Board type cannot be empty.")
+            return
+
+        item = ArduinoKit(equipment_id, name, board)
+
+    equipment_list.append(item)
+    print("Equipment added successfully.")
+
+
 def show_menu():
     print("\n==============================")
     print("  LAB EQUIPMENT LOAN SYSTEM")
@@ -18,11 +68,14 @@ def main():
         show_menu()
         choice = input("Enter your choice: ")
 
-        if choice == "8":
+        if choice == "1":
+            add_equipment()
+
+        elif choice == "8":
             print("Thank you for using the system.")
             break
 
-        elif choice in ["1", "2", "3", "4", "5", "6", "7"]:
+        elif choice in ["2", "3", "4", "5", "6", "7"]:
             print("This option is not ready yet.")
 
         else:
