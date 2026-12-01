@@ -38,7 +38,7 @@ class Equipment:
 
 
 
-# Parent class for lab equipment
+
 class Equipment:
     def __init__(self, equipment_id, name):
         self.__equipment_id = equipment_id

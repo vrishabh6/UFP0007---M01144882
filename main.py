@@ -93,6 +93,48 @@ def update_equipment():
             return
 
     print("Equipment not found.")
+def borrow_equipment():
+    equipment_id = input("Enter equipment ID: ").strip()
+
+    for item in equipment_list:
+        if item.get_equipment_id() == equipment_id:
+
+            if not item.is_available():
+                print("This equipment is already borrowed.")
+                return
+
+            item.update_availability(False)
+            print("Equipment borrowed successfully.")
+            return
+def borrow_equipment():
+    equipment_id = input("Enter equipment ID: ").strip()
+
+    for item in equipment_list:
+        if item.get_equipment_id() == equipment_id:
+
+            if not item.is_available():
+                print("This equipment is already borrowed.")
+                return
+
+            item.update_availability(False)
+            print("Equipment borrowed successfully.")
+            return
+
+def borrow_equipment():
+    equipment_id = input("Enter equipment ID: ").strip()
+
+    for item in equipment_list:
+        if item.get_equipment_id() == equipment_id:
+
+            if not item.is_available():
+                print("This equipment is already borrowed.")
+                return
+
+            item.update_availability(False)
+            print("Equipment borrowed successfully.")
+            return
+
+    print("Equipment not found.")    
 def show_menu():
     print("\n==============================")
     print("  LAB EQUIPMENT LOAN SYSTEM")
@@ -131,7 +173,10 @@ def main():
         elif choice == "4":
             update_equipment()
             input("\nPress Enter to return to the menu...")
-        elif choice in ["5", "6", "7"]:
+        elif choice == "5":
+            borrow_equipment()
+            input("\nPress Enter to return to the menu...")
+        elif choice in ["6", "7"]:
             print("This option is not ready yet.")
 
         else:
