@@ -65,7 +65,7 @@ def view_equipment():
     print("Total equipment:", len(equipment_list))
 
 
-# Find equipment by its ID
+
 def search_equipment():
     search_id = input("Enter equipment ID: ").strip()
 
@@ -77,7 +77,22 @@ def search_equipment():
 
     print("Equipment not found.")
 
+def update_equipment():
+    equipment_id = input("Enter equipment ID: ").strip()
 
+    for item in equipment_list:
+        if item.get_equipment_id() == equipment_id:
+            new_name = input("Enter new equipment name: ").strip()
+
+            if new_name == "":
+                print("Name cannot be empty.")
+                return
+
+            item.update_name(new_name)
+            print("Equipment updated successfully.")
+            return
+
+    print("Equipment not found.")
 def show_menu():
     print("\n==============================")
     print("  LAB EQUIPMENT LOAN SYSTEM")
@@ -113,11 +128,13 @@ def main():
             print("Thank you for using the system.")
             break
 
-        elif choice in ["4", "5", "6", "7"]:
+        elif choice == "4":
+            update_equipment()
+            input("\nPress Enter to return to the menu...")
+        elif choice in ["5", "6", "7"]:
             print("This option is not ready yet.")
 
         else:
             print("Invalid choice. Please try again.")
-
 
 main()
