@@ -134,7 +134,22 @@ def borrow_equipment():
             print("Equipment borrowed successfully.")
             return
 
-    print("Equipment not found.")    
+    print("Equipment not found.")
+def return_equipment():
+    equipment_id = input("Enter equipment ID: ").strip()
+
+    for item in equipment_list:
+        if item.get_equipment_id() == equipment_id:
+
+            if item.is_available():
+                print("This equipment is not borrowed.")
+                return
+
+            item.update_availability(True)
+            print("Equipment returned successfully.")
+            return
+
+    print("Equipment not found.")        
 def show_menu():
     print("\n==============================")
     print("  LAB EQUIPMENT LOAN SYSTEM")
@@ -176,8 +191,11 @@ def main():
         elif choice == "5":
             borrow_equipment()
             input("\nPress Enter to return to the menu...")
-        elif choice in ["6", "7"]:
-            print("This option is not ready yet.")
+        elif choice == "6":
+            return_equipment()
+            input("\nPress Enter to return to the menu...")
+        elif choice == "7":
+            print("This option is not ready yet.")    
 
         else:
             print("Invalid choice. Please try again.")
