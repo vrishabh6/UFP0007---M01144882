@@ -1,7 +1,9 @@
 
 from equipment import Laptop, ArduinoKit
+from datetime import date, timedelta
 
 equipment_list = []
+loan_list = []
 
 
 def add_equipment():
@@ -103,35 +105,30 @@ def borrow_equipment():
                 print("This equipment is already borrowed.")
                 return
 
-            item.update_availability(False)
-            print("Equipment borrowed successfully.")
-            return
-def borrow_equipment():
-    equipment_id = input("Enter equipment ID: ").strip()
+            borrower = input("Enter borrower name: ").strip()
 
-    for item in equipment_list:
-        if item.get_equipment_id() == equipment_id:
-
-            if not item.is_available():
-                print("This equipment is already borrowed.")
+            if borrower == "":
+                print("Borrower name cannot be empty.")
                 return
 
+            loan_date = date.today()
+            due_date = loan_date + timedelta(days=7)
+
+            loan = {
+                "equipment_id": equipment_id,
+                "borrower": borrower,
+                "loan_date": loan_date,
+                "due_date": due_date,
+                "returned": False
+            }
+
+            loan_list.append(loan)
             item.update_availability(False)
+
             print("Equipment borrowed successfully.")
-            return
-
-def borrow_equipment():
-    equipment_id = input("Enter equipment ID: ").strip()
-
-    for item in equipment_list:
-        if item.get_equipment_id() == equipment_id:
-
-            if not item.is_available():
-                print("This equipment is already borrowed.")
-                return
-
-            item.update_availability(False)
-            print("Equipment borrowed successfully.")
+            print("Borrower:", borrower)
+            print("Loan date:", loan_date)
+            print("Due date:", due_date)
             return
 
     print("Equipment not found.")
@@ -145,11 +142,20 @@ def return_equipment():
                 print("This equipment is not borrowed.")
                 return
 
+            for loan in loan_list:
+                if loan["equipment_id"] == equipment_id:
+                    if not loan["returned"]:
+                        loan["returned"] = True
+                        loan["return_date"] = date.today()
+                        break
+
             item.update_availability(True)
             print("Equipment returned successfully.")
+            print("Return date:", date.today())
             return
+    print("Equipment not found.")
 
-    print("Equipment not found.")        
+
 def show_menu():
     print("\n==============================")
     print("  LAB EQUIPMENT LOAN SYSTEM")
@@ -171,33 +177,25 @@ def main():
 
         if choice == "1":
             add_equipment()
-            input("\nPress Enter to return to the menu...")
-
         elif choice == "2":
             view_equipment()
-            input("\nPress Enter to return to the menu...")
-
         elif choice == "3":
             search_equipment()
-            input("\nPress Enter to return to the menu...")
-
+        elif choice == "4":
+            update_equipment()
+        elif choice == "5":
+            borrow_equipment()
+        elif choice == "6":
+            return_equipment()
+        elif choice == "7":
+            print("This option is not ready yet.")
         elif choice == "8":
             print("Thank you for using the system.")
             break
-
-        elif choice == "4":
-            update_equipment()
-            input("\nPress Enter to return to the menu...")
-        elif choice == "5":
-            borrow_equipment()
-            input("\nPress Enter to return to the menu...")
-        elif choice == "6":
-            return_equipment()
-            input("\nPress Enter to return to the menu...")
-        elif choice == "7":
-            print("This option is not ready yet.")    
-
         else:
             print("Invalid choice. Please try again.")
+
+        input("\nPress Enter to return to the menu...")
+
 
 main()
