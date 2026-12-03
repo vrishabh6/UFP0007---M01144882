@@ -155,7 +155,24 @@ def return_equipment():
             return
     print("Equipment not found.")
 
+def view_overdue_loans():
+    print("\nOverdue loans")
+    found = False
 
+    for loan in loan_list:
+        if not loan["returned"] and loan["due_date"] < date.today():
+            days_overdue = (date.today() - loan["due_date"]).days
+
+            print("------------------------------")
+            print("Equipment ID:", loan["equipment_id"])
+            print("Borrower:", loan["borrower"])
+            print("Due date:", loan["due_date"])
+            print("Days overdue:", days_overdue)
+
+            found = True
+
+    if not found:
+        print("No overdue loans found.")
 def show_menu():
     print("\n==============================")
     print("  LAB EQUIPMENT LOAN SYSTEM")
@@ -188,7 +205,7 @@ def main():
         elif choice == "6":
             return_equipment()
         elif choice == "7":
-            print("This option is not ready yet.")
+            view_overdue_loans()
         elif choice == "8":
             print("Thank you for using the system.")
             break
