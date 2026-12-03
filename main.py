@@ -1,9 +1,14 @@
 
 from equipment import Laptop, ArduinoKit
 from datetime import date, timedelta
+import csv
+import os
 
 equipment_list = []
 loan_list = []
+
+EQUIPMENT_FILE = "equipment.csv"
+LOAN_FILE = "loans.csv"
 
 
 def add_equipment():
@@ -173,6 +178,82 @@ def view_overdue_loans():
 
     if not found:
         print("No overdue loans found.")
+def save_data():
+    with open(EQUIPMENT_FILE, "w", newline="", encoding="utf-8") as file:
+        writer = csv.writer(file)
+
+        writer.writerow(["ID", "Name", "Type", "Details", "Available"])
+
+        for item in equipment_list:
+            if isinstance(item, Laptop):
+                equipment_type = "Laptop"
+                details = item.get_brand()
+            else:
+                equipment_type = "Arduino Kit"
+                details = item.get_board_type()
+
+            writer.writerow([
+                item.get_equipment_id(),
+                item.get_name(),
+                equipment_type,
+                details,
+                item.is_available()
+            ])
+
+    with open(LOAN_FILE, "w", newline="", encoding="utf-8") as file:
+        writer = csv.writer(file)
+
+        writer.writerow([
+            "Equipment ID", "Borrower", "Loan Date",
+            "Due Date", "Returned", "Return Date"
+        ])
+
+        for loan in loan_list:
+            writer.writerow([
+                loan["equipment_id"],
+                loan["borrower"],
+                loan["loan_date"],
+                loan["due_date"],
+                loan["returned"],
+                loan.get("return_date", "")
+            ]) 
+def load_data():
+    if os.path.exists(EQUIPMENT_FILE):
+        with open(EQUIPMENT_FILE, "r", encoding="utf-8", newline="") as file:
+            reader = csv.DictReader(file)
+
+            for row in reader:
+                if row["Type"] == "Laptop":
+                    item = Laptop(
+                        row["ID"], row["Name"], row["Details"]
+                    )
+                else:
+                    item = ArduinoKit(
+                        row["ID"], row["Name"], row["Details"]
+                    )
+
+                item.update_availability(row["Available"] == "True")
+                equipment_list.append(item)
+
+    if os.path.exists(LOAN_FILE):
+        with open(LOAN_FILE, "r", encoding="utf-8", newline="") as file:
+            reader = csv.DictReader(file)
+
+            for row in reader:
+                loan = {
+                    "equipment_id": row["Equipment ID"],
+                    "borrower": row["Borrower"],
+                    "loan_date": date.fromisoformat(row["Loan Date"]),
+                    "due_date": date.fromisoformat(row["Due Date"]),
+                    "returned": row["Returned"] == "True"
+                }
+
+                if row["Return Date"] != "":
+                    loan["return_date"] = date.fromisoformat(
+                        row["Return Date"]
+                    )
+
+                loan_list.append(loan)                   
 def show_menu():
     print("\n==============================")
     print("  LAB EQUIPMENT LOAN SYSTEM")
@@ -188,6 +269,8 @@ def show_menu():
 
 
 def main():
+    load_data()
+
     while True:
         show_menu()
         choice = input("Enter your choice: ")
@@ -212,6 +295,7 @@ def main():
         else:
             print("Invalid choice. Please try again.")
 
+        save_data()
         input("\nPress Enter to return to the menu...")
 
 
