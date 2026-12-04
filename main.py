@@ -269,7 +269,12 @@ def show_menu():
 
 
 def main():
-    load_data()
+    try:
+        load_data()
+    except (OSError, ValueError, KeyError, csv.Error):
+        print("Error: Unable to load saved data.")
+        print("Please check the CSV files.")
+        return
 
     while True:
         show_menu()
@@ -295,7 +300,12 @@ def main():
         else:
             print("Invalid choice. Please try again.")
 
-        save_data()
+        try:
+            save_data()
+        except (OSError, csv.Error):
+            print("Error: Unable to save data.")
+            print("Your latest changes may not be saved.")
+
         input("\nPress Enter to return to the menu...")
 
 
