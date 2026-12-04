@@ -1,24 +1,58 @@
-
 from equipment import Equipment, Laptop, ArduinoKit
 
 # Test the parent class
-item = Equipment("E001", "Dell Laptop")
-item.display_details()
+equipment = Equipment("E001", "Lab Equipment")
 
-print("\nTesting name update:")
-item.update_name("HP Laptop")
-item.display_details()
+assert equipment.get_equipment_id() == "E001"
+assert equipment.get_name() == "Lab Equipment"
+assert equipment.is_available() == True
 
-print("\nTesting availability:")
-item.update_availability(False)
-item.display_details()
+print("Test 1 passed: Equipment creation")
 
-# Test the laptop class
-print("\nTesting laptop:")
-laptop = Laptop("L001", "Lab Laptop", "Dell")
-laptop.display_details()
+# Test updating the name
+assert equipment.update_name("New Equipment") == True
+assert equipment.get_name() == "New Equipment"
 
-# Test the Arduino class
-print("\nTesting Arduino kit:")
-kit = ArduinoKit("A001", "Arduino Starter Kit", "Uno")
-kit.display_details()
+print("Test 2 passed: Name update")
+
+# Test an empty name
+assert equipment.update_name("") == False
+assert equipment.get_name() == "New Equipment"
+
+print("Test 3 passed: Empty name validation")
+
+# Test borrowing
+assert equipment.update_availability(False) == True
+assert equipment.is_available() == False
+
+print("Test 4 passed: Borrowing status")
+
+# Test returning
+assert equipment.update_availability(True) == True
+assert equipment.is_available() == True
+
+print("Test 5 passed: Returning status")
+
+# Test invalid availability
+assert equipment.update_availability("Yes") == False
+assert equipment.is_available() == True
+
+print("Test 6 passed: Availability validation")
+
+# Test the Laptop class
+laptop = Laptop("L001", "Dell Laptop", "Dell")
+
+assert laptop.get_brand() == "Dell"
+assert isinstance(laptop, Equipment)
+
+print("Test 7 passed: Laptop class and inheritance")
+
+# Test the ArduinoKit class
+arduino = ArduinoKit("A001", "Arduino Kit", "Uno")
+
+assert arduino.get_board_type() == "Uno"
+assert isinstance(arduino, Equipment)
+
+print("Test 8 passed: Arduino class and inheritance")
+
+print("\nAll 8 tests passed successfully.")
